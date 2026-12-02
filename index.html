@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cảm ơn cô Tường Tiên</title>
+<meta name="description" content="Cảm ơn cô Tường Tiên Xinh Đẹp nhaaaa &lt;3">
+<meta property="og:title" content="Cảm ơn cô Tường Tiên">
+<meta property="og:description" content="Cảm ơn cô Tường Tiên Xinh Đẹp nhaaaa &lt;3">
+<meta name="theme-color" content="#14061f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;900&family=Bungee&family=Pacifico&family=Space+Mono:wght@400;700&display=swap">
+<style>
+  html, body { margin: 0; }
+  /* Layout: one-screen stage, tape tickers top & bottom, glitch stack in the middle, hearts rising behind */
+  :root {
+    --ink: #14061f;
+    --hot: #ff2e88;
+    --cyan: #2ef2ff;
+    --hl: #fff23a;
+    --violet: #b98cff;
+    --paper: #fff3fa;
+    --muted: rgba(255, 243, 250, .66);
+    --f-display: "Bungee", "Be Vietnam Pro", system-ui, sans-serif;
+    --f-script: "Pacifico", "Be Vietnam Pro", cursive;
+    --f-mono: "Space Mono", ui-monospace, Menlo, monospace;
+    --amp: 1;
+    color-scheme: dark;
+  }
+
+  html, body { height: 100%; }
+  body {
+    background:
+      radial-gradient(60% 50% at 18% 12%, rgba(255, 46, 136, .30), transparent 70%),
+      radial-gradient(55% 45% at 86% 88%, rgba(46, 242, 255, .18), transparent 70%),
+      var(--ink);
+    color: var(--paper);
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #hearts { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+    min-height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    overflow-x: clip;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* ---------- Tape tickers ---------- */
+  .tape {
+    width: calc(100% + 6rem);
+    margin-inline: -3rem;
+    padding-block: .55em;
+    overflow: hidden;
+    white-space: nowrap;
+    font: 700 clamp(.8rem, 2.3vw, 1.1rem)/1 var(--f-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .tape--a {
+    background: var(--hot);
+    transform: rotate(-2.5deg);
+    margin-top: 1.6rem;
+    box-shadow: 0 0 0 3px var(--ink), 0 0 34px rgba(255, 46, 136, .55);
+  }
+  .tape--b {
+    background: var(--hl);
+    transform: rotate(2deg);
+    margin-bottom: 1.6rem;
+    box-shadow: 0 0 0 3px var(--ink), 0 0 34px rgba(255, 242, 58, .4);
+  }
+  .track { display: inline-flex; align-items: center; animation: run 28s linear infinite; will-change: transform; }
+  .tape--b .track { animation-duration: 32s; animation-direction: reverse; }
+  @keyframes run { to { transform: translateX(-50%); } }
+
+  .t { padding: .2em .6em; animation-name: tick-a; animation-timing-function: steps(1); animation-iteration-count: infinite; }
+  .tape--b .t { animation-name: tick-b; }
+  .sep { padding-inline: .25em; }
+  @keyframes tick-a { 0% { background: var(--ink); color: var(--hl); } 16% { background: transparent; color: var(--ink); } }
+  @keyframes tick-b { 0% { background: var(--hot); color: var(--paper); } 16% { background: transparent; color: var(--ink); } }
+
+  /* ---------- Message stack ---------- */
+  .msg {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: clamp(.15rem, 1vh, .7rem);
+    text-align: center;
+    padding-block: clamp(1.4rem, 4vh, 3rem);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .burst .msg { animation: shake .28s steps(3) 1; }
+  @keyframes shake {
+    0%   { transform: translate(-7px, 2px) skewX(7deg); }
+    33%  { transform: translate(6px, -3px) skewX(-9deg); }
+    66%  { transform: translate(-2px, 1px); }
+    100% { transform: none; }
+  }
+
+  .stamp {
+    margin: 0 0 .4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .55em;
+    font: 700 clamp(.66rem, 1.8vw, .8rem)/1 var(--f-mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .rec { width: .7em; height: .7em; border-radius: 50%; background: var(--hot); box-shadow: 0 0 .6em var(--hot); animation: rec 1.2s steps(1) infinite; }
+  @keyframes rec { 50% { opacity: .15; } }
+
+  .l1 {
+    margin: 0;
+    font: 400 clamp(1.3rem, 4.6vw, 2.8rem)/1.25 var(--f-display);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    text-shadow: 0 0 .3em rgba(46, 242, 255, .8), 0 0 1em rgba(46, 242, 255, .45);
+    animation: neon 4s steps(1) infinite;
+  }
+  @keyframes neon {
+    0%, 100% { opacity: 1; }
+    41% { opacity: .25; } 42% { opacity: 1; }
+    44% { opacity: .45; } 45% { opacity: 1; }
+    78% { opacity: .6; }  79% { opacity: 1; }
+  }
+
+  /* Glitch headline: white base with a running highlight sweep, pink and cyan slices on top */
+  .glitch {
+    position: relative;
+    margin: 0;
+    width: fit-content;
+    max-width: 100%;
+    font: 400 clamp(2.5rem, 12.5vw, 10rem)/1.05 var(--f-display);
+    letter-spacing: .01em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    animation: jitter 2.8s steps(1) infinite;
+  }
+  .glitch .sweep, .glitch::before, .glitch::after { display: block; padding: .14em .06em .04em; }
+  .glitch .sweep {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(100deg, var(--paper) 0 36%, var(--hl) 45%, var(--hot) 50%, var(--hl) 55%, var(--paper) 64% 100%);
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 .12em rgba(255, 46, 136, .6));
+    animation: sweep 2.2s linear infinite;
+  }
+  @keyframes sweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .glitch::before { color: var(--hot); animation: slice-a 1.9s steps(1) infinite; }
+  .glitch::after  { color: var(--cyan); animation: slice-b 2.3s steps(1) infinite; }
+  .burst { --amp: 5; }
+
+  @keyframes slice-a {
+    0%   { clip-path: inset(12% 0 78% 0); transform: translateX(calc(-.03em * var(--amp))); }
+    10%  { clip-path: inset(100% 0 0 0); }
+    18%  { clip-path: inset(52% 0 30% 0); transform: translateX(calc(.035em * var(--amp))); }
+    26%  { clip-path: inset(100% 0 0 0); }
+    40%  { clip-path: inset(80% 0 6% 0);  transform: translateX(calc(-.02em * var(--amp))); }
+    46%  { clip-path: inset(30% 0 56% 0); transform: translateX(calc(.04em * var(--amp))); }
+    54%  { clip-path: inset(100% 0 0 0); }
+    70%  { clip-path: inset(0 0 88% 0);   transform: translateX(calc(-.04em * var(--amp))); }
+    76%  { clip-path: inset(64% 0 20% 0); transform: translateX(calc(.025em * var(--amp))); }
+    84%  { clip-path: inset(100% 0 0 0); }
+  }
+  @keyframes slice-b {
+    0%   { clip-path: inset(100% 0 0 0); }
+    8%   { clip-path: inset(40% 0 44% 0); transform: translateX(calc(.03em * var(--amp))); }
+    16%  { clip-path: inset(86% 0 2% 0);  transform: translateX(calc(-.035em * var(--amp))); }
+    24%  { clip-path: inset(100% 0 0 0); }
+    36%  { clip-path: inset(18% 0 70% 0); transform: translateX(calc(.045em * var(--amp))); }
+    44%  { clip-path: inset(100% 0 0 0); }
+    60%  { clip-path: inset(58% 0 26% 0); transform: translateX(calc(-.03em * var(--amp))); }
+    66%  { clip-path: inset(4% 0 82% 0);  transform: translateX(calc(.02em * var(--amp))); }
+    74%  { clip-path: inset(100% 0 0 0); }
+    90%  { clip-path: inset(70% 0 12% 0); transform: translateX(calc(-.04em * var(--amp))); }
+  }
+  @keyframes jitter {
+    0%, 100% { transform: none; }
+    12% { transform: translate(2px, -1px); }   13% { transform: none; }
+    47% { transform: translate(-3px, 1px) skewX(-4deg); }
+    48% { transform: translate(2px, 0); }      49% { transform: none; }
+    83% { transform: translate(0, 2px); }      84% { transform: none; }
+  }
+
+  /* "Xinh Đẹp": highlighter runs letter by letter, forever */
+  .wave {
+    margin: 0;
+    font: 400 clamp(2rem, 9vw, 6.6rem)/1.1 var(--f-display);
+    text-transform: uppercase;
+    color: var(--hot);
+    transform: rotate(-2deg);
+    transition: filter .1s;
+  }
+  .burst .wave { filter: hue-rotate(160deg); }
+  .wave .ch {
+    display: inline-block;
+    padding: .12em .04em 0;
+    background: linear-gradient(var(--hl), var(--hl)) no-repeat;
+    background-position: 0 70%;
+    background-size: 0% 62%;
+    animation: hl 2.2s ease-in-out infinite;
+    animation-delay: calc(var(--i) * .11s);
+  }
+  .wave .sp { display: inline-block; width: .35em; }
+  @keyframes hl {
+    0%   { background-size: 0% 62%;   background-position: 0 70%;    color: var(--hot); transform: none; }
+    10%  { background-size: 100% 62%; background-position: 0 70%;    color: var(--ink); transform: translateY(-.08em) rotate(-4deg) scale(1.08); }
+    28%  { background-size: 100% 62%; background-position: 100% 70%; color: var(--ink); transform: none; }
+    45%  { background-size: 0% 62%;   background-position: 100% 70%; color: var(--hot); transform: none; }
+    100% { background-size: 0% 62%;   background-position: 100% 70%; color: var(--hot); transform: none; }
+  }
+
+  /* "nhaaaa <3" */
+  .nha {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    font: 400 clamp(2rem, 8vw, 5.4rem)/1.4 var(--f-script);
+    color: var(--paper);
+    transform: rotate(-4deg) translateX(.3em);
+  }
+  .nha .a { display: inline-block; animation: boing 1.2s cubic-bezier(.3, 1.6, .6, 1) infinite; animation-delay: calc(var(--i) * .1s); }
+  @keyframes boing {
+    0%, 60%, 100% { transform: none; color: var(--paper); }
+    20% { transform: translateY(-.25em) scaleY(1.15); color: var(--hl); }
+  }
+  .lt3 {
+    display: inline-block;
+    margin-left: .3em;
+    font: 400 .78em/1 var(--f-display);
+    color: var(--hot);
+    text-shadow: .05em .05em 0 var(--cyan), 0 0 .4em rgba(255, 46, 136, .7);
+    animation: beat 1s ease-in-out infinite;
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.28); }
+    30% { transform: scale(.94); }
+    45% { transform: scale(1.16); }
+  }
+
+  .hint {
+    margin-top: clamp(.6rem, 2.2vh, 1.4rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem 1rem;
+    font: 400 clamp(.72rem, 1.9vw, .82rem)/1.4 var(--f-mono);
+    letter-spacing: .04em;
+    color: var(--muted);
+  }
+  .count { color: var(--hl); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .calm-btn {
+    font: 700 .74rem/1 var(--f-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--cyan);
+    border: 0;
+    border-radius: 2px;
+    padding: .6em .9em;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--hot);
+  }
+  .calm-btn:hover { background: var(--hl); }
+  .calm-btn:focus-visible { outline: 2px solid var(--hl); outline-offset: 3px; }
+
+  /* ---------- CRT overlays ---------- */
+  .scan {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, .22) 2px 3px);
+  }
+  .scan::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 18vh;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, .07), transparent);
+    animation: roll 5s linear infinite;
+  }
+  @keyframes roll { from { transform: translateY(-20vh); } to { transform: translateY(120vh); } }
+
+  .flash {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: var(--flash, var(--hot));
+    opacity: 0;
+  }
+  .flash.go { animation: flash .32s linear 1; }
+  @keyframes flash {
+    0% { opacity: 0; } 12% { opacity: .42; } 28% { opacity: 0; }
+    50% { opacity: .26; } 66% { opacity: 0; } 100% { opacity: 0; }
+  }
+
+  /* ---------- Calm mode (button, or reduced-motion setting) ---------- */
+  .calm .glitch::before, .calm .glitch::after { animation: none; clip-path: inset(100% 0 0 0); }
+  .calm .glitch, .calm .l1, .calm .rec { animation: none; }
+  .calm .scan::after { display: none; }
+</style>
+</head>
+<body>
+<canvas id="hearts" aria-hidden="true"></canvas>
+
+<main class="stage" id="stage">
+  <div class="tape tape--a" aria-hidden="true"><div class="track" id="tapeA"></div></div>
+
+  <section class="msg" aria-label="Cảm ơn cô Tường Tiên Xinh Đẹp nhaaaa &lt;3">
+    <p class="stamp"><span class="rec"></span>Tin nhắn khẩn · 02.12.2026</p>
+    <p class="l1">Cảm ơn cô</p>
+    <h1 class="glitch" data-text="Tường Tiên"><span class="sweep">Tường Tiên</span></h1>
+    <p class="wave" id="wave" aria-label="Xinh Đẹp">Xinh Đẹp</p>
+    <p class="nha" aria-label="nhaaaa <3">
+      <span aria-hidden="true">nh</span><span class="a" style="--i:0" aria-hidden="true">a</span><span class="a" style="--i:1" aria-hidden="true">a</span><span class="a" style="--i:2" aria-hidden="true">a</span><span class="a" style="--i:3" aria-hidden="true">a</span><span class="lt3" aria-hidden="true">&lt;3</span>
+    </p>
+    <div class="hint">
+      <span>Chạm vào màn hình để thả tim · đã thả <span class="count" id="count">0</span> tim</span>
+      <button class="calm-btn" id="calm" type="button" aria-pressed="false">Bớt chớp</button>
+    </div>
+  </section>
+
+  <div class="tape tape--b" aria-hidden="true"><div class="track" id="tapeB"></div></div>
+</main>
+
+<div class="scan" aria-hidden="true"></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const stage = document.getElementById('stage');
+  const flash = document.getElementById('flash');
+  const calmBtn = document.getElementById('calm');
+  const countEl = document.getElementById('count');
+
+  /* Calm mode: starts on for viewers who asked their system for less motion */
+  let calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function setCalm(on) {
+    calm = on;
+    root.classList.toggle('calm', on);
+    calmBtn.textContent = on ? 'Bật chớp lại' : 'Bớt chớp';
+    calmBtn.setAttribute('aria-pressed', String(on));
+  }
+  setCalm(calm);
+  calmBtn.addEventListener('click', () => setCalm(!calm));
+
+  /* Split "Xinh Đẹp" into letters for the running highlighter */
+  const wave = document.getElementById('wave');
+  const word = wave.textContent.normalize('NFC');
+  wave.textContent = '';
+  let idx = 0;
+  for (const ch of Array.from(word)) {
+    const s = document.createElement('span');
+    s.setAttribute('aria-hidden', 'true');
+    if (ch === ' ') { s.className = 'sp'; }
+    else { s.className = 'ch'; s.textContent = ch; s.style.setProperty('--i', idx); }
+    idx++;
+    wave.appendChild(s);
+  }
+
+  /* Tape tickers: items repeat so the loop is seamless; the highlight hops item to item */
+  const TAPES = {
+    tapeA: { dir: 1,  items: ['Cảm ơn cô Tường Tiên', 'Xinh đẹp nhất quả đất', 'Yêu cô 3000', 'Thank you so much', 'Nhaaaa <3', 'Cô là số một'] },
+    tapeB: { dir: -1, items: ['Tường Tiên xinh đẹp', 'Cảm ơn cô nhiều lắm', 'Ngàn lần cảm ơn', 'Thả tim cho cô', 'Đỉnh của chóp', 'Mãi iu <3'] }
+  };
+  for (const [id, cfg] of Object.entries(TAPES)) {
+    const track = document.getElementById(id);
+    const n = cfg.items.length, step = 0.6, period = n * step;
+    for (let rep = 0; rep < 4; rep++) {
+      cfg.items.forEach((txt, i) => {
+        const k = cfg.dir > 0 ? (n - 1 - i) : i;
+        const t = document.createElement('span');
+        t.className = 't';
+        t.textContent = txt;
+        t.style.animationDuration = period + 's';
+        t.style.animationDelay = (-k * step).toFixed(2) + 's';
+        const sep = document.createElement('span');
+        sep.className = 'sep';
+        sep.textContent = '✦';
+        track.append(t, sep);
+      });
+    }
+  }
+
+  /* Glitch bursts: screen shake + a double flash, at least 1.5s apart (never more than 2 flashes a second) */
+  const FLASH_COLORS = ['#ff2e88', '#2ef2ff', '#fff23a', '#b98cff'];
+  function glitchBurst() {
+    if (!calm && !document.hidden) {
+      stage.classList.add('burst');
+      flash.style.setProperty('--flash', FLASH_COLORS[Math.random() * FLASH_COLORS.length | 0]);
+      flash.classList.remove('go');
+      void flash.offsetWidth;
+      flash.classList.add('go');
+      setTimeout(() => stage.classList.remove('burst'), 280);
+    }
+    setTimeout(glitchBurst, 1500 + Math.random() * 2000);
+  }
+  setTimeout(glitchBurst, 900);
+
+  /* Hearts */
+  const cv = document.getElementById('hearts');
+  const ctx = cv.getContext('2d');
+  const COLORS = ['#ff2e88', '#2ef2ff', '#fff23a', '#b98cff', '#fff3fa'];
+  let W = 0, H = 0;
+  function resize() {
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  addEventListener('resize', resize);
+  resize();
+
+  const hs = [];
+  function add(x, y, vx, vy, s, life, gravity) {
+    hs.push({ x, y, vx, vy, s, life, gravity, t: 0,
+      r: (Math.random() - .5) * .6, vr: (Math.random() - .5) * .04,
+      w: Math.random() * 6.28, c: COLORS[Math.random() * COLORS.length | 0] });
+  }
+  function ambient() {
+    add(Math.random() * W, H + 24, (Math.random() - .5) * .3, -(.6 + Math.random() * 1.2), 10 + Math.random() * 22, 700 + Math.random() * 400, false);
+  }
+  function burstAt(x, y) {
+    for (let i = 0; i < 14; i++) {
+      const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 5;
+      add(x, y, Math.cos(a) * sp, Math.sin(a) * sp - 2.5, 12 + Math.random() * 20, 80 + Math.random() * 60, true);
+    }
+  }
+  function heartPath(s) {
+    ctx.beginPath();
+    ctx.moveTo(0, -s * .3);
+    ctx.bezierCurveTo(-s * .1, -s * .62, -s * .62, -s * .62, -s * .62, -s * .15);
+    ctx.bezierCurveTo(-s * .62, s * .22, -s * .22, s * .45, 0, s * .66);
+    ctx.bezierCurveTo(s * .22, s * .45, s * .62, s * .22, s * .62, -s * .15);
+    ctx.bezierCurveTo(s * .62, -s * .62, s * .1, -s * .62, 0, -s * .3);
+    ctx.closePath();
+  }
+
+  let last = 0;
+  for (let i = 0; i < 18; i++) { ambient(); hs[hs.length - 1].y = Math.random() * H; hs[hs.length - 1].t = 80; }
+  function frame(ts) {
+    const dt = last ? Math.min(3, (ts - last) / 16.67) : 1;
+    last = ts;
+    ctx.clearRect(0, 0, W, H);
+    if (hs.length < 70 && Math.random() < (calm ? .04 : .1) * dt) ambient();
+    for (let i = hs.length - 1; i >= 0; i--) {
+      const h = hs[i];
+      h.t += dt; h.w += .05 * dt; h.r += h.vr * dt;
+      if (h.gravity) { h.vy += .12 * dt; h.vx *= .985; }
+      h.x += (h.vx + (h.gravity ? 0 : Math.sin(h.w) * .45)) * dt;
+      h.y += h.vy * dt;
+      const k = h.t / h.life;
+      if (k >= 1 || h.y < -60) { hs.splice(i, 1); continue; }
+      const alpha = k < .08 ? k / .08 : (k > .7 ? (1 - k) / .3 : 1);
+      ctx.save();
+      ctx.translate(h.x, h.y);
+      ctx.rotate(h.r);
+      ctx.globalAlpha = alpha * .8;
+      ctx.fillStyle = h.c;
+      ctx.shadowColor = h.c;
+      ctx.shadowBlur = 12;
+      heartPath(h.s);
+      ctx.fill();
+      ctx.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  let count = 0;
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    burstAt(e.clientX, e.clientY);
+    count += 14;
+    countEl.textContent = count;
+  });
+})();
+</script>
+</body>
+</html>
